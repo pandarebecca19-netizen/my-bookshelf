@@ -4,6 +4,10 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>나의 책장</title>
+<link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Serif+KR:wght@400;500;600&display=swap">
 <style>
 :root{--cream:#F4EEE5;--ink:#2E2420;--muted:#8A7B70;--rose50:#F7F1E8;--rose100:#E8DCCB;--peach:#7D2E3A;--peach2:#93404C;--peach100:#F1DFDA;--navy:#231D1A}
 *{box-sizing:border-box}
@@ -176,6 +180,89 @@ header .hi{letter-spacing:.2em;color:#D2AE63;opacity:.9}
 .pk{display:flex;gap:10px;align-items:center;padding:10px 4px;border-bottom:1px solid var(--rose50);cursor:pointer}
 .ck{flex:none;width:20px;height:20px;border-radius:5px;border:1.5px solid var(--rose100);display:flex;align-items:center;justify-content:center;font-size:13px;color:#fff}
 .ck.on{background:var(--peach);border-color:var(--peach)}
+
+/* ===== refined theme (editorial / minimal) ===== */
+:root{--cream:#F4F1EA;--paper:#FBFAF6;--ink:#1F1B18;--muted:#80786E;--line:#DAD4C9;--line2:#E8E3D9;--accent:#6E2430;--rose50:#EFEBE2;--rose100:#DAD4C9;--peach:#1F1B18;--peach2:#3B352F;--peach100:#E8E3D9;--navy:#1F1B18}
+html,body{font-family:'Pretendard Variable',Pretendard,'Noto Sans KR','Malgun Gothic',system-ui,sans-serif;font-feature-settings:'tnum';letter-spacing:-.005em}
+body{background:var(--cream)}
+.wrap{max-width:1040px;padding:0 24px 110px}
+header{background:none;color:var(--ink);margin:0;padding:22px 0 0;border:0;border-radius:0}
+header .hbar{display:flex;justify-content:space-between;align-items:baseline;gap:16px;flex-wrap:wrap}
+header .brand{font-size:21px;font-weight:600;letter-spacing:-.02em}
+header .meta{display:flex;gap:16px;font-size:12px;color:var(--muted);flex-wrap:wrap}
+header .meta span+span:before{content:"";display:inline-block;width:1px;height:9px;background:var(--line);margin-right:16px}
+header .hi,header .cnt{display:none}
+#syncst{font-size:12px;color:var(--muted)}#syncst[data-s="error"]{color:var(--accent)}
+.tabs{display:flex;gap:26px;background:none;border-radius:0;padding:0;margin-top:20px;border-bottom:1px solid var(--line)}
+.tabs button{flex:none;padding:10px 0;border-radius:0;font-size:14px;font-weight:500;color:var(--muted);border-bottom:2px solid transparent;margin-bottom:-1px}
+.tabs button.on{background:none;box-shadow:none;color:var(--ink);border-bottom-color:var(--ink)}
+.card{background:var(--paper);border:1px solid var(--line);border-radius:2px;box-shadow:none;padding:16px 18px}
+h2{font-family:'Noto Serif KR',serif;font-size:16px;font-weight:600;letter-spacing:-.01em;margin:40px 0 14px;padding-top:12px;border-top:1px solid var(--ink)}
+.sec h2{margin-top:0}.sec{margin-top:40px;break-inside:avoid}
+.btn{background:var(--ink);color:#fff;border-radius:2px;padding:10px 18px;font-size:13px;font-weight:500;box-shadow:none;letter-spacing:0}
+.btn:hover{background:var(--peach2)}
+.btn.ghost{background:transparent;color:var(--ink);border:1px solid var(--line)}
+.btn.ghost:hover{background:transparent;border-color:var(--ink)}
+.btn.sm{padding:7px 12px;font-size:12px}
+.btn:disabled{background:var(--rose50);color:var(--muted)}
+.fab{border-radius:2px;right:max(20px,calc((100vw - 1040px)/2 + 24px));bottom:24px;padding:14px 22px;font-size:13.5px;letter-spacing:.01em;box-shadow:0 8px 24px rgba(20,14,8,.22)}
+input[type=text],input[type=password],input[type=number],input[type=date],select,textarea{border-radius:2px;border-color:var(--line);background:var(--paper);padding:10px 12px}
+input:focus,select:focus,textarea:focus{border-color:var(--ink)}
+label{font-size:11.5px;letter-spacing:.02em;color:var(--muted)}
+.search{border-radius:2px!important;margin-top:20px}
+.seg button,.kb button,.pill{border-radius:2px;background:transparent;border:1px solid var(--line);color:var(--muted)}
+.seg button.on,.kb button.on,.pill.on{background:var(--ink);border-color:var(--ink);color:#fff}
+.pill{color:var(--ink);padding:7px 14px}.pill.on{color:#fff}
+.chip{border-radius:2px}
+.link{color:var(--accent)}.msg{color:var(--accent)}
+.over{background:rgba(24,18,12,.55)}
+.modal{border-radius:3px;box-shadow:0 24px 70px rgba(0,0,0,.3)}
+.stat{text-align:left}.stat b{font-weight:500;font-size:30px;letter-spacing:-.02em}
+.stat span{display:block;margin-top:4px}
+.pbar{height:3px;border-radius:0;background:var(--line2)}.pbar i{border-radius:0}
+.hb .tr{height:4px;border-radius:0}.hb .tr i{border-radius:0;background:var(--ink)}
+.mc .c i{border-radius:1px 1px 0 0;background:var(--ink)}
+.mc .c b{color:var(--ink)}
+.mc{border-bottom:1px solid var(--line)}
+.stars{color:#A5823C}
+.sw{border-radius:1px}
+.th{border-radius:1px}
+.book{border-bottom:1px solid var(--line2)}
+.rdg{border-bottom:1px solid var(--line2)}
+.shc{border-radius:2px;background:var(--paper)}.shc.on{background:var(--paper);border-color:var(--ink);box-shadow:inset 0 0 0 1px var(--ink)}
+.tn{border-radius:2px}
+.ck{border-radius:2px}.ck.on{background:var(--ink);border-color:var(--ink)}
+.lvrow{border-bottom:1px solid var(--line2)}
+/* shelf head & case */
+.shhead{margin-top:30px;align-items:flex-end}
+.shhead .ey{color:var(--muted);letter-spacing:.14em;font-size:10.5px}
+.shhead .nm{font-size:32px;font-weight:600;letter-spacing:-.025em;margin-top:6px}
+.perbar{margin-top:18px}
+.case{max-width:820px;margin:32px auto 0}
+.emptyc{color:#C8B58A}
+/* tower */
+.narrow{max-width:700px;margin:0 auto}
+.tower{border-radius:2px;box-shadow:none;border:1px solid var(--line);margin-top:26px}
+.tower .eyebrow{font-size:11px;letter-spacing:.14em;opacity:.7}
+.tower .big{font-size:40px;font-weight:500;letter-spacing:-.02em}
+.stage{text-align:center;font-size:13px;padding:2px 0 14px;opacity:.85}.stage span{display:inline-block;margin-right:8px;padding:2px 8px;border:1px solid currentColor;font-size:11px;letter-spacing:.06em}
+.bar{border-radius:1px;color:#F2E9D8;box-shadow:none;letter-spacing:.01em;font-weight:500}
+.floor{height:4px;border-radius:0;background:rgba(0,0,0,.28);width:280px}
+.next{background:transparent;border-top:1px solid rgba(0,0,0,.12)}
+.it{border-radius:2px;background:transparent}.it.on{background:var(--ink);color:#fff;border-color:var(--ink)}.it.on .muted{color:#ccc}
+/* dex list */
+.dxl{border-top:1px solid var(--line)}
+.dxr{display:grid;grid-template-columns:30px 1fr auto 58px;gap:10px;padding:9px 2px;border-bottom:1px solid var(--line2);font-size:13px;color:var(--muted);align-items:baseline}
+.dxr.u{color:var(--ink)}
+.dxr .n1{font-size:11px;color:var(--muted)}.dxr .n3,.dxr .n4{font-size:12px;color:var(--muted);text-align:right}
+/* desktop */
+.statgrid{display:block}
+@media(min-width:900px){
+  .statgrid{column-count:2;column-gap:56px}
+  .statgrid>.perbar{column-span:all}
+  .narrow{max-width:760px}
+}
+@media(max-width:520px){.wrap{padding:0 18px 110px}header .meta{gap:12px}header .meta span+span:before{margin-right:12px}.tabs{gap:20px}.fab{right:18px}.shhead .nm{font-size:27px}}
 </style>
 </head>
 <body>
@@ -195,11 +282,11 @@ const ITEMS=[
  {id:'sparkle',slot:'side',g:'✨',name:'반짝이',cost:10},{id:'heart',slot:'side',g:'💖',name:'하트',cost:20},
  {id:'book',slot:'side',g:'📖',name:'읽던 책',cost:25},{id:'balloon',slot:'side',g:'🎈',name:'풍선',cost:30}];
 const THEMES=[
- {id:'default',name:'기본 크림',cost:0,bg:'linear-gradient(#FBF6F1,#F6EADF)',text:'#6B5A55'},
- {id:'dusk',name:'노을',cost:30,bg:'linear-gradient(#FCE3D2,#F2B8A2)',text:'#6B3F33'},
- {id:'night',name:'밤하늘',cost:40,bg:'linear-gradient(#2F3552,#4B4F7A)',text:'#E3E5F5'},
- {id:'forest',name:'숲',cost:40,bg:'linear-gradient(#E3EFDC,#B9D3AE)',text:'#3F5A38'},
- {id:'sea',name:'바다',cost:40,bg:'linear-gradient(#E1F0F5,#A9CFDD)',text:'#34586A'}];
+ {id:'default',name:'페이퍼',cost:0,bg:'#EFEBE3',text:'#4A433C'},
+ {id:'dusk',name:'클레이',cost:30,bg:'#E4D6CC',text:'#4F3B31'},
+ {id:'night',name:'잉크',cost:40,bg:'#25211E',text:'#E8E1D4'},
+ {id:'forest',name:'세이지',cost:40,bg:'#D9DDCF',text:'#363E30'},
+ {id:'sea',name:'슬레이트',cost:40,bg:'#D5DADF',text:'#2E3944'}];
 const PASTEL=['#D9AEA8','#D6AE8B','#D3C48F','#A9BB9E','#9BB0C1','#8E97B5','#B29FBA','#AD8862','#ACA89F','#EDE4D0'];
 const COLORS=['#6E2430','#25402F','#1F2C47','#4B3020','#2A2726','#1F4A4C','#4A2A45','#4F5530','#8A5A33','#E9DFC9'];
 const EXTRA=['#9B2C2C','#C47A2C','#D4B24C','#5E7F4F','#2F6F6B','#3E6FA3','#6C5BA8','#B5658A','#D9A8A0','#3A3A3A'];
@@ -313,14 +400,13 @@ function viewTower(){
   const d=derived(),pr=prog(d.pages),st=LEVELS[pr.l],nx=LEVELS[pr.l+1],t=theme();
   const bars=[...d.done].sort((a,b)=>{const x=dateOf(a),y=dateOf(b);return x===y?0:!x?1:!y?-1:x<y?-1:1}).map(b=>{
     const hs=hash(b.title||b.id||'');
-    return `<div class="bar" data-act="edit" data-id="${b.id}" title="${esc(b.title)}${b.pages?' · '+b.pages+'쪽':''}" style="height:${barH(b.pages)}px;width:${80+hs%21}%;transform:translateX(${((hs>>3)%9)-4}px);background:${pastelOf(b)};cursor:pointer"><span>${esc(b.title)}</span></div>`}).join('');
+    return `<div class="bar" data-act="edit" data-id="${b.id}" title="${esc(b.title)}${b.pages?' · '+b.pages+'쪽':''}" style="height:${barH(b.pages)}px;width:${80+hs%21}%;transform:translateX(${((hs>>3)%9)-4}px);background:${spineBg(b)};cursor:pointer"><span>${esc(b.title)}</span></div>`}).join('');
   return `
   <div class="tower" style="background:${t.bg};color:${t.text}">
-    <div class="top"><div><div class="eyebrow">MY BOOK TOWER</div><div class="big serif">${fh(cm(d.pages))}</div></div>
+    <div class="top"><div><div class="eyebrow">쌓은 높이</div><div class="big serif">${fh(cm(d.pages))}</div></div>
     <div style="text-align:right;padding-bottom:4px"><div class="serif" style="font-size:20px">${d.done.length}<span style="font-size:12px;opacity:.7;margin-left:3px">권</span></div><div class="small" style="opacity:.65;margin-top:6px">${fmt(d.pages)}쪽</div></div></div>
     <div style="padding:28px 20px 0;max-width:340px;margin:0 auto">
-      <div style="text-align:center"><span class="bubble" style="color:rgba(48,36,32,.85)">${esc(st.name)} (${fh(cm(d.pages))})</span></div>
-      <div style="text-align:center;padding-top:22px;height:${52+22+10}px">${avatar(st.emoji,52,S.rw.equipped,true)}</div>
+      <div class="stage"><span>Lv.${pr.l}</span>${esc(st.name)}</div>
       <div class="stack">${bars||`<div class="empty" style="color:inherit;opacity:.85">다 읽은 책을 기록하면 이곳에 쌓여요.<br><br><button class="link" data-act="sample">예시 책 몇 권 넣어보기</button></div>`}</div>
       <div class="floor"></div>
     </div>
@@ -339,22 +425,21 @@ function rewardsHtml(){
   const slots=Object.entries(SLOTS).map(([s,l])=>`<div style="margin-top:14px"><div class="small muted" style="margin-bottom:6px">${l}</div><div class="grid">${ITEMS.filter(i=>i.slot===s).map(i=>{const h=owns(i.id),on=eq[s]===i.id;return `<button class="it ${on?'on':''}" data-act="${h?'toggle':'buy'}" data-id="${i.id}"><div class="g">${i.g}</div><div style="font-size:11px;margin-top:4px">${i.name}</div><div class="muted" style="font-size:10px">${on?'착용 중':h?'보유':i.cost+'코인'}</div></button>`}).join('')}</div></div>`).join('');
   const th=THEMES.map(t=>{const h=t.cost===0||owns('theme:'+t.id),on=S.rw.theme===t.id;return `<button class="it ${on?'on':''}" data-act="theme" data-id="${t.id}" style="width:84px"><div style="height:26px;border-radius:6px;background:${t.bg};border:1px solid rgba(0,0,0,.06)"></div><div style="font-size:11px;margin-top:5px">${t.name}</div><div class="muted" style="font-size:10px">${on?'사용 중':h?'보유':t.cost+'코인'}</div></button>`}).join('');
   return `
-  <h2>코인과 출석</h2>
+  <h2>코인 · 출석</h2>
   <div class="card"><div class="row sp"><span class="small muted">내 코인</span><span class="serif" style="font-size:26px">${fmt(c.bal)}</span></div>
-    <div class="small muted" style="margin-top:8px;line-height:1.6">책 완독 ${COIN_BOOK}코인 · 새 캐릭터 ${COIN_LEVEL}코인 · 출석 ${COIN_CHECK}코인 (7일 연속이면 ${STREAK_BONUS}코인 더)<br>책 +${c.books} · 캐릭터 +${c.levels} · 출석 +${c.days}</div></div>
-  <div class="card" style="margin-top:12px"><div class="row sp"><div><div style="font-size:14px;font-weight:500">오늘의 독서 도장</div><div class="small muted" style="margin-top:3px">${sk?sk+'일 연속 출석 중':'오늘부터 시작해 볼까요?'}</div></div><button class="btn" data-act="checkin" ${done?'disabled':''}>${done?'오늘 완료':'도장 찍기'}</button></div>
+    <div class="small muted" style="margin-top:8px;line-height:1.6">완독 ${COIN_BOOK} · 새 단계 ${COIN_LEVEL} · 출석 ${COIN_CHECK} (7일 연속 +${STREAK_BONUS})<br>완독 +${c.books} · 단계 +${c.levels} · 출석 +${c.days}</div></div>
+  <div class="card" style="margin-top:12px"><div class="row sp"><div><div style="font-size:14px;font-weight:500">오늘 출석</div><div class="small muted" style="margin-top:3px">${sk?sk+'일 연속 출석 중':'오늘부터 시작해 볼까요?'}</div></div><button class="btn" data-act="checkin" ${done?'disabled':''}>${done?'오늘 완료':'출석하기'}</button></div>
     <div style="display:flex;gap:6px;margin-top:12px">${Array.from({length:STREAK_N},(_, i)=>`<i style="flex:1;height:8px;border-radius:99px;background:${i<inWeek?'var(--peach)':'var(--rose50)'}"></i>`).join('')}</div>
-    <div class="small muted" style="margin-top:6px">7일 연속으로 채우면 보너스 ${STREAK_BONUS}코인</div>${ui.checkMsg?`<div class="msg">${esc(ui.checkMsg)}</div>`:''}</div>
+    <div class="small muted" style="margin-top:6px">7일 연속 출석 시 보너스 ${STREAK_BONUS}코인</div>${ui.checkMsg?`<div class="msg">${esc(ui.checkMsg)}</div>`:''}</div>
   <div class="card" style="margin-top:12px"><div class="row sp"><div style="font-size:14px;font-weight:500">${year}년 독서 목표</div><button class="link" data-act="goal">${goal?'고치기':'정하기'}</button></div>
     ${goal?`<div class="pbar" style="background:var(--rose50);height:10px"><i style="width:${gp}%;background:var(--peach);opacity:1"></i></div><div class="small muted" style="margin-top:6px">${dn}권 / ${goal}권${dn>=goal?' · 목표를 이뤘어요':' · '+(goal-dn)+'권 남았어요'}</div>`:`<div class="small muted" style="margin-top:8px">올해 몇 권 읽고 싶은지 정해 두면 진행 상황이 보여요.</div>`}</div>
-  <h2>꾸미기 상점</h2>
-  <div class="card"><div class="row" style="gap:14px"><div style="width:80px;height:80px;border-radius:20px;background:var(--rose50);display:flex;align-items:center;justify-content:center">${avatar(st.emoji,44,eq)}</div><div><div style="font-size:14px;font-weight:500">${esc(st.name)}</div><div class="small muted" style="margin-top:3px">산 아이템은 눌러서 껐다 켤 수 있어요</div></div></div>
-  ${slots}<div style="margin-top:16px"><div class="small muted" style="margin-bottom:6px">책탑 배경</div><div class="row" style="gap:8px;flex-wrap:wrap">${th}</div></div>${ui.shopMsg?`<div class="msg">${esc(ui.shopMsg)}</div>`:''}</div>`;
+  <h2>책탑 배경</h2>
+  <div class="card"><div class="row" style="gap:8px;flex-wrap:wrap">${th}</div>${ui.shopMsg?`<div class="msg">${esc(ui.shopMsg)}</div>`:''}</div>`;
 }
 
 function viewCase(){
   const sh=curShelf(),bs=shelfBooks(sh),tone=sh.tone||'walnut';
-  const avail=Math.max(200,Math.min(window.innerWidth,560)-36+8-24-20);
+  const avail=Math.max(200,Math.min(window.innerWidth-48,820)-44);
   const rows=[];let cur=[],w=0;
   bs.forEach(b=>{const bw=dims(b).W+1;if(cur.length&&w+bw>avail-18){rows.push(cur);cur=[];w=0}cur.push(b);w+=bw});
   if(cur.length)rows.push(cur);
@@ -369,10 +454,10 @@ function viewCase(){
   const rowsHtml=rows.map((r,i)=>`<div class="srow"><div class="rw">${r.map(b=>spineHtml(b)).join('')}${r.length&&i===lastFull?'<span class="be"></span>':''}${!bs.length&&i===0?`<div class="emptyc">${emptyMsg}</div>`:''}</div><div class="pl"></div></div>`).join('');
   return `<div class="shhead"><div style="min-width:0"><div class="ey">${KINDS[sh.kind].toUpperCase()}</div><div class="nm serif">${esc(sh.name)}</div><div class="small muted" style="margin-top:3px">꽂힌 책 ${bs.length}권${rd?' · 읽는 중 '+rd+'권':''}</div></div>
   <div class="acts"><button class="btn sm" data-act="shelves">책장 선택</button>${sh.kind!=='all'?'<button class="btn ghost sm" data-act="pick">책 꽂기</button>':''}${sh.kind!=='all'?`<button class="btn ghost sm" data-act="shEdit" data-id="${sh.id}">편집</button>`:''}</div></div>
-  <div class="perbar"><button class="pill ${ui.per?'on':''}" data-act="period">기간 · ${perLabel()} ▾</button>${ui.per?'<button class="link" data-act="perReset">올해로 되돌리기</button>':'<span class="small muted">올해 읽은 책이 꽂혀요</span>'}</div>
+  <div class="perbar"><button class="pill ${ui.per?'on':''}" data-act="period">기간 · ${perLabel()} ▾</button>${ui.per?'<button class="link" data-act="perReset">올해로 되돌리기</button>':'<span class="small muted">완독일 기준</span>'}</div>
   <div class="case t-${tone}"><div class="plate">${esc(sh.name)}</div><div class="cin">${rowsHtml}</div></div>
   ${reading.length?`<h2 style="margin-top:34px">지금 읽는 책</h2><div class="card" style="padding:4px 16px">${reading.map(b=>{const p=pctOf(b);return `<div class="rdg" data-act="edit" data-id="${b.id}"><div class="row sp"><div style="min-width:0"><div style="font-size:14px;font-weight:500;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">${esc(b.title)}</div><div class="small muted">${esc(b.author||'')}${p!==null?' · '+(Number(b.current_page)||0)+' / '+b.pages+'쪽':''}</div></div><div class="serif" style="font-size:20px;flex:none;margin-left:12px">${p!==null?p+'%':'-'}</div></div>${p!==null?`<div class="pbar" style="background:var(--rose50);height:7px"><i style="width:${p}%;background:var(--peach);opacity:1"></i></div>`:'<div class="small muted" style="margin-top:4px">쪽수와 현재 쪽을 적으면 %가 보여요</div>'}</div>`}).join('')}</div>`:''}
-  <div class="small muted" style="margin-top:26px;text-align:center;line-height:1.7">${hint}<br>책등을 누르면 정보를 고칠 수 있어요 · 읽는 중인 책은 빨간 끈과 읽은 %가 보여요</div>`;
+  <div class="small muted" style="margin-top:28px;text-align:center;line-height:1.8">${hint}<br>책등을 누르면 수정 · 읽는 중인 책은 빨간 끈과 진행률 표시</div>`;
 }
 
 function viewList(){
@@ -413,7 +498,7 @@ function viewStats(){
   const big=per.filter(b=>b.pages>0).sort((a,b)=>b.pages-a.pages)[0];
   const reading=S.books.filter(b=>b.status==='reading'),want=S.books.filter(b=>b.status==='want').length;
   const year=curYear(),goal=S.rw.goalYear===year?(S.rw.goalBooks||0):0,dnY=S.books.filter(b=>b.status==='done'&&dateOf(b).slice(0,4)===String(year)).length;
-  return `<div class="perbar" style="margin-top:20px"><button class="pill ${ui.per?'on':''}" data-act="period">기간 · ${perLabel()} ▾</button>${ui.per?'<button class="link" data-act="perReset">올해로 되돌리기</button>':'<span class="small muted">기본은 올해예요</span>'}</div>
+  const out=`<div class="perbar" style="margin-top:20px"><button class="pill ${ui.per?'on':''}" data-act="period">기간 · ${perLabel()} ▾</button>${ui.per?'<button class="link" data-act="perReset">올해로 되돌리기</button>':'<span class="small muted">기본은 올해예요</span>'}</div>
   <h2 style="margin-top:18px">이 기간의 독서</h2>
   <div class="two"><div class="card stat"><b>${n}</b><span class="small muted">읽은 책 (권)</span></div><div class="card stat"><b>${fmt(pages)}</b><span class="small muted">읽은 쪽수</span></div></div>
   <div class="two" style="margin-top:10px"><div class="card stat"><b>${monthsAvg}</b><span class="small muted">한 달 평균 (권)</span></div><div class="card stat"><b>${avg}${avg!=='-'?'<span style="font-size:14px"> ★</span>':''}</b><span class="small muted">평균 별점</span></div></div>
@@ -425,6 +510,7 @@ function viewStats(){
   <h2>자주 읽은 저자</h2><div class="card" style="padding:6px 16px">${hb(authors,0)}</div>
   <h2>지금 읽는 책 (${reading.length}권)</h2><div class="card" style="padding:4px 16px">${reading.length?reading.map(b=>{const p=pctOf(b);return `<div class="rdg" data-act="edit" data-id="${b.id}"><div class="row sp"><div style="min-width:0"><div style="font-size:14px;font-weight:500;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">${esc(b.title)}</div><div class="small muted">${p!==null?(Number(b.current_page)||0)+' / '+b.pages+'쪽':'쪽수를 적으면 %가 보여요'}</div></div><div class="serif" style="font-size:20px;flex:none;margin-left:12px">${p!==null?p+'%':'-'}</div></div>${p!==null?`<div class="pbar" style="background:var(--rose50);height:7px"><i style="width:${p}%;background:var(--peach);opacity:1"></i></div>`:''}</div>`}).join(''):'<div class="empty muted">지금 읽는 책이 없어요.</div>'}${want?`<div class="small muted" style="padding:8px 0">읽고 싶은 책 ${want}권</div>`:''}</div>
   ${viewMore()}`;
+  const parts=out.split('<h2');return parts[0]+parts.slice(1).map(p=>'<section class="sec"><h2'+p+'</section>').join('')
 }
 
 function viewMore(){
@@ -434,16 +520,16 @@ function viewMore(){
   const dex=Array.from({length:tiers()},(_,t)=>{
     const lv=LEVELS.filter(l=>l.level>=t*TIER+1&&l.level<=t*TIER+TIER);if(!lv.length)return'';
     const reached=t<=tierOf(pr.l),peeked=owns('peek:'+t),met=lv.filter(l=>l.level<=pr.l).length;
-    return `<div style="margin-bottom:16px"><div class="row sp" style="margin-bottom:8px"><span class="small muted">${t+1}단계 · ${TIER_NAMES[t]||'더 큰 친구들'} · ${met}/${lv.length}</span>${!reached&&!peeked?`<button class="btn ghost sm" data-act="peek" data-id="${t}">미리 보기 ${PEEK}코인</button>`:''}</div><div class="dex">${lv.map(l=>{
+    return `<div style="margin-bottom:18px"><div class="row sp" style="margin-bottom:6px"><span class="small muted">${t+1}단계 · ${TIER_NAMES[t]||'더 큰 단계'} · ${met}/${lv.length}</span>${!reached&&!peeked?`<button class="btn ghost sm" data-act="peek" data-id="${t}">미리 보기 ${PEEK}코인</button>`:''}</div><div class="dxl">${lv.map(l=>{
       const u=l.level<=pr.l,show=u||peeked||reached;
-      return `<div class="dx"><div class="c ${u?'u':''}"><span class="${show?'':'sil'}">${l.emoji}</span></div><div class="n">${u||show?esc(l.name):'???'}</div><div class="h">${fh(cm(l.pages))}${u&&hist[l.level]?'<br>'+hist[l.level].slice(2).replace(/-/g,'.'):''}</div></div>`}).join('')}</div></div>`}).join('');
+      return `<div class="dxr ${u?'u':''}"><span class="n1">${String(l.level).padStart(2,'0')}</span><span class="n2">${show?esc(l.name):'—'}</span><span class="n3">${fh(cm(l.pages))}</span><span class="n4">${u&&hist[l.level]?hist[l.level].slice(2).replace(/-/g,'.'):''}</span></div>`}).join('')}</div></div>`}).join('');
   return `
-  <h2>내 캐릭터</h2>
-  <div class="card"><div class="row" style="gap:18px"><div style="padding:10px 8px 0 0">${avatar(st.emoji,56,S.rw.equipped,true)}</div><div style="flex:1"><div class="serif" style="font-size:18px">Lv.${pr.l} · ${esc(st.name)}</div><div class="pbar" style="background:var(--rose50);height:8px"><i style="width:${pr.pct}%;background:var(--peach);opacity:1"></i></div><div class="small muted" style="margin-top:6px">${nx?`다음 레벨까지 ${fmt(pr.left)}쪽 · `:'최고 레벨 · '}쌓은 높이 약 ${fh(cm(d.pages))}</div></div></div></div>
-  <h2>캐릭터 도감 (${pr.l+1}/${LEVELS.length})</h2><div class="card">${dex}</div>
+  <h2>현재 단계</h2>
+  <div class="card"><div style="flex:1"><div class="serif" style="font-size:20px">Lv.${pr.l} · ${esc(st.name)}</div><div class="pbar" style="margin-top:12px"><i style="width:${pr.pct}%;background:var(--ink);opacity:1"></i></div><div class="small muted" style="margin-top:6px">${nx?`다음 레벨까지 ${fmt(pr.left)}쪽 · `:'최고 레벨 · '}쌓은 높이 약 ${fh(cm(d.pages))}</div></div></div>
+  <h2>단계 도감 (${pr.l+1}/${LEVELS.length})</h2><div class="card">${dex}</div>
   <h2>연도별</h2><div class="card" style="padding:4px 16px">${Object.keys(years).length?Object.entries(years).sort((a,b)=>b[0]-a[0]).map(([y,v])=>`<div class="row sp" style="padding:11px 0;border-bottom:1px solid var(--rose50);font-size:14px"><span>${y}년</span><span class="muted small">${v.n}권${v.p?' · '+fmt(v.p)+'쪽':''}</span></div>`).join(''):'<div class="empty muted">아직 다 읽은 책이 없어요.</div>'}</div>
   <h2>계정 · 동기화</h2><div class="card"><div class="row sp"><div><div style="font-size:14px;font-weight:500">${esc((SES&&(SES.nickname||SES.username))||'')}</div><div class="small muted" id="syncst2" style="margin-top:3px">${esc(syncText())}</div></div><button class="btn sm" data-act="syncnow">지금 동기화</button></div>
-  <div class="small muted" style="line-height:1.6;margin-top:10px">책 기록은 이 기기에 먼저 저장되고, 계정(서버)에도 자동으로 합쳐서 저장돼요. 서버에서는 덮어쓸 때마다 이전 기록이 따로 보관돼서, 실수로 지워도 되살릴 수 있어요.</div>
+  <div class="small muted" style="line-height:1.6;margin-top:10px">기록은 이 기기와 계정에 함께 저장됩니다. 서버에서 덮어쓸 때마다 이전 기록이 따로 보관돼요.</div>
   <div class="row" style="gap:8px;margin-top:12px"><button class="btn ghost sm" data-act="export">백업 파일 받기</button><button class="btn ghost sm" data-act="import">백업 불러오기</button><button class="btn ghost sm" data-act="logout" style="margin-left:auto">로그아웃</button></div></div>`;
 }
 
@@ -452,9 +538,9 @@ function render(){
   const d=derived();
   const body=ui.tab==='case'?viewCase():ui.tab==='tower'?viewTower():ui.tab==='list'?viewList():viewStats();
   const _ms=document.querySelector('.modal'),_st=_ms?_ms.scrollTop:0;
-  $('#app').innerHTML=`<header><div class="hi">MY LIBRARY</div><h1 class="serif">나의 책장</h1><div class="cnt"><span>읽은 책 ${d.done.length}권</span><span>${fmt(d.pages)}쪽</span><span>코인 ${fmt(coins().bal)}</span><span id="syncst" data-s="${SYNC.state}" style="margin-left:auto">${esc(syncText())}</span></div></header>
-  <div class="tabs">${[['case','책장'],['list','책 목록'],['tower','책탑·보상'],['stats','통계']].map(([k,l])=>`<button class="${ui.tab===k?'on':''}" data-act="tab" data-id="${k}">${l}</button>`).join('')}</div>
-  ${body}<button class="btn fab" data-act="add">＋ 새 책</button>${modalHtml()}${popHtml()}`;
+  $('#app').innerHTML=`<header><div class="hbar"><div class="brand serif">나의 책장</div><div class="meta"><span>읽은 책 ${d.done.length}권</span><span>${fmt(d.pages)}쪽</span><span>${fmt(coins().bal)} 코인</span><span id="syncst" data-s="${SYNC.state}">${esc(syncText())}</span></div></div>
+  <nav class="tabs">${[['case','책장'],['list','책 목록'],['tower','책탑'],['stats','통계']].map(([k,l])=>`<button class="${ui.tab===k?'on':''}" data-act="tab" data-id="${k}">${l}</button>`).join('')}</nav></header>
+  <main>${ui.tab==='stats'?'<div class="statgrid">'+body+'</div>':ui.tab==='case'?body:'<div class="narrow">'+body+'</div>'}</main><button class="btn fab" data-act="add">새 책 기록</button>${modalHtml()}${popHtml()}`;
   const _m2=document.querySelector('.modal');if(_m2&&_st)_m2.scrollTop=_st;
   const q=$('#q');if(q&&ui._focusQ){q.focus();q.setSelectionRange(q.value.length,q.value.length)}
 }
@@ -465,7 +551,7 @@ function modalHtml(){
   if(m.type==='period'){
     const r=perRange();
     return `<div class="over" data-act="closeBg"><div class="modal"><div class="serif" style="font-size:18px">기간 설정</div>
-    <div class="small muted" style="margin-top:6px;line-height:1.6">기간을 따로 정하면 그 기간에 읽은 책이 책장과 통계에 모두 나와요. 정하지 않으면 올해 읽은 책만 보여요. (읽는 중인 책은 항상 보여요)</div>
+    <div class="small muted" style="margin-top:6px;line-height:1.6">기간을 정하면 그 기간에 읽은 책이 책장과 통계에 모두 나옵니다. 정하지 않으면 올해 읽은 책만 보여요. 읽는 중인 책은 항상 보입니다.</div>
     <div class="two"><div><label>시작일</label><input type="date" id="per_from" value="${r.from}"></div><div><label>끝날</label><input type="date" id="per_to" value="${r.to}"></div></div>
     <div class="kb" style="margin-top:14px">${[['last','작년'],['3m','최근 3개월'],['1y','최근 1년'],['all','전체']].map(([k,l])=>`<button type="button" data-act="perPreset" data-id="${k}">${l}</button>`).join('')}</div>
     <div class="row mfoot" style="gap:8px"><button class="btn ghost" data-act="perReset">올해로 되돌리기</button><span style="flex:1"></span><button class="btn" data-act="perApply">적용</button></div></div></div>`;
@@ -473,7 +559,7 @@ function modalHtml(){
   if(m.type==='shelves'){
     const all=[ALL,...S.shelves];
     return `<div class="over" data-act="closeBg"><div class="modal"><div class="row sp"><div class="serif" style="font-size:18px">책장 선택</div><button class="btn ghost sm" data-act="close">닫기</button></div>
-    <div class="small muted" style="margin-top:6px;line-height:1.6">장르나 시리즈별로 책장을 따로 만들 수 있어요. 장르·시리즈 책장은 책 정보에 적은 이름대로 자동으로 꽂혀요.</div>
+    <div class="small muted" style="margin-top:6px;line-height:1.6">장르·시리즈 책장은 책 정보에 적은 이름을 따라 자동으로 채워져요.</div>
     ${all.map(s=>{const bs=shelfBooks(s);return `<div class="shc ${S.cur===s.id?'on':''}" data-act="selShelf" data-id="${s.id}"><div class="mini t-${s.tone||'walnut'}">${bs.slice(0,16).map(b=>`<i style="height:${22+hash(b.title||'책')%18}px;width:${4+Math.round(dims(b).W/9)}px;background:${spineBg(b)}"></i>`).join('')}</div><div style="flex:1;min-width:0"><div style="font-size:14.5px;font-weight:500;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">${esc(s.name)}</div><div class="small muted">${KINDS[s.kind]}${s.key?' · '+esc(s.key):''} · ${bs.length}권</div></div>${s.kind!=='all'?`<button class="btn ghost sm" data-act="shEdit" data-id="${s.id}">편집</button>`:''}</div>`}).join('')}
     <button class="btn" style="width:100%;margin-top:16px" data-act="shNew">＋ 새 책장 만들기</button></div></div>`;
   }
@@ -519,7 +605,7 @@ function modalHtml(){
 function popHtml(){
   const p=ui.pop;if(!p)return'';
   const st=LEVELS[p.to];
-  return `<div class="over" data-act="closePop"><div class="modal pop"><div class="small muted" style="margin-bottom:14px">새 캐릭터를 만났어요</div><div style="padding-top:14px">${avatar(st.emoji,72,S.rw.equipped,true)}</div><div class="serif" style="font-size:20px;margin-top:14px">Lv.${st.level} · ${esc(st.name)}</div><div class="muted" style="font-size:13px;margin-top:6px">책탑이 ${fh(cm(st.pages))}가 됐어요</div><div style="color:var(--peach);font-size:13px;margin-top:10px">${(p.to-p.from)*COIN_LEVEL}코인을 받았어요</div><button class="btn" style="margin-top:18px" data-act="closePop">확인</button></div></div>`;
+  return `<div class="over" data-act="closePop"><div class="modal pop"><div class="small muted" style="letter-spacing:.14em">NEW STAGE</div><div class="serif" style="font-size:34px;margin-top:14px;line-height:1">Lv.${st.level}</div><div class="serif" style="font-size:18px;margin-top:8px">${esc(st.name)}</div><div class="muted" style="font-size:13px;margin-top:10px">책탑 ${fh(cm(st.pages))} 달성 · ${(p.to-p.from)*COIN_LEVEL}코인 지급</div><button class="btn" style="margin-top:18px" data-act="closePop">확인</button></div></div>`;
 }
 
 /* ---------- actions ---------- */
@@ -745,14 +831,13 @@ addEventListener('online',()=>{if(SES)syncNow()});
 const LG={mode:'login',msg:'',ok:false};
 function rLogin(){
   const su=LG.mode==='signup';
-  $('#app').innerHTML=`<div style="padding-top:12vh"><div class="card" style="padding:28px 24px"><div class="ey" style="font-size:11px;letter-spacing:.2em;color:#B8913F">MY LIBRARY</div><h1 class="serif" style="margin:6px 0 4px;font-size:26px;font-weight:500">나의 책장</h1><p class="small muted" style="margin:0 0 18px;line-height:1.6">${su?'새 계정을 만들어요. 다른 앱(단어장 등)과 같은 계정이에요.':'로그인하면 폰, 태블릿, 컴퓨터 어디서든 같은 책장이 이어져요.'}</p>
+  $('#app').innerHTML=`<div style="padding-top:12vh"><div class="card" style="padding:28px 24px"><div class="ey" style="font-size:11px;letter-spacing:.2em;color:#B8913F">MY LIBRARY</div><h1 class="serif" style="margin:6px 0 4px;font-size:26px;font-weight:500">나의 책장</h1><p class="small muted" style="margin:0 0 18px;line-height:1.6">${su?'새 계정을 만듭니다. 다른 앱(단어장 등)과 같은 계정이에요.':'로그인하면 모든 기기에서 같은 책장을 볼 수 있어요.'}</p>
   <div class="tabs" style="margin-top:0"><button class="${su?'':'on'}" data-act="lgmode" data-id="login">로그인</button><button class="${su?'on':''}" data-act="lgmode" data-id="signup">회원가입</button></div>
   <label>아이디</label><input type="text" id="lg_u" autocomplete="username" autocapitalize="off" spellcheck="false" placeholder="영문, 숫자, 밑줄 3~20자">
   ${su?'<label>닉네임</label><input type="text" id="lg_n" placeholder="화면에 표시돼요"><label>이메일</label><input type="text" id="lg_e" autocomplete="email" placeholder="you@example.com">':''}
   <label>비밀번호</label><input type="password" id="lg_p" autocomplete="${su?'new-password':'current-password'}" placeholder="6자 이상">
   <div id="lg_msg" class="msg" style="min-height:18px;${LG.ok?'color:#3F7A4A':''}">${esc(LG.msg)}</div>
-  <button class="btn" id="lg_go" data-act="lgsubmit" style="width:100%;margin-top:8px">${su?'가입하기':'로그인'}</button>
-  <div class="small muted" style="margin-top:16px;line-height:1.6">이 기기에 이미 적어 둔 책 기록이 있으면, 로그인할 때 계정에 합쳐서 올려요. 기록은 지워지지 않아요.</div></div></div>`;
+  <button class="btn" id="lg_go" data-act="lgsubmit" style="width:100%;margin-top:8px">${su?'가입하기':'로그인'}</button></div></div>`;
   const u=$('#lg_u');if(u)u.focus()
 }
 async function lgSubmit(){
