@@ -210,7 +210,7 @@ const KINDS={all:'전체 서재',genre:'장르별',series:'시리즈별',manual:
 const STATUS={done:'다 읽었어요',reading:'읽는 중이에요',want:'읽고 싶어요'};
 
 const EMPTY=()=>({checkins:[],spent:0,owned:[],equipped:{head:null,face:null,side:null},theme:'default',goalBooks:0,goalYear:null,seenLevel:null});
-function load(){try{const r=JSON.parse(localStorage.getItem(KEY));if(r&&Array.isArray(r.books)){const e=EMPTY();return{books:r.books,rw:{...e,...r.rw,equipped:{...e.equipped,...((r.rw||{}).equipped||{})}},shelves:Array.isArray(r.shelves)?r.shelves:[],cur:r.cur||'all',tomb:r.tomb||{},sig:r.sig||{},owner:r.owner||null,legacyTried:!!r.legacyTried}}}catch(e){}return{books:[],rw:EMPTY(),shelves:[],cur:'all',tomb:{},sig:{},owner:null}}
+function load(){try{const r=JSON.parse(localStorage.getItem(KEY));if(r&&Array.isArray(r.books)){const e=EMPTY();return{books:r.books,rw:{...e,...r.rw,equipped:{...e.equipped,...((r.rw||{}).equipped||{})}},shelves:Array.isArray(r.shelves)?r.shelves:[],cur:r.cur||'all',tomb:r.tomb||{},sig:r.sig||{},owner:r.owner||null}}}catch(e){}return{books:[],rw:EMPTY(),shelves:[],cur:'all',tomb:{},sig:{},owner:null}}
 let S=load();
 function save(){try{stamp()}catch(e){}try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){alert('저장하지 못했어요: '+e.message)}queueSync()}
 let ui={per:null,tab:'case',filter:'all',q:'',modal:null,pop:null,note:'',shopMsg:'',checkMsg:'',dex:false};
@@ -652,14 +652,6 @@ function mergeS(a,b){
   const pick=(la,lb,pre)=>{const mp=new Map();[...la,...lb].forEach(o=>{const c=mp.get(o.id);if(!c||(o.upd||0)>(c.upd||0))mp.set(o.id,o)});return[...mp.values()].filter(o=>!(tomb[pre+o.id]&&tomb[pre+o.id]>=(o.upd||0)))};
   return{books:pick(a.books||[],b.books||[],'b:'),shelves:pick(a.shelves||[],b.shelves||[],'s:'),tomb,rw:mergeRw(a.rw,b.rw)}
 }
-function docText(n){if(!n)return'';if(n.type==='text')return n.text||'';const c=(n.content||[]).map(docText);return n.type==='doc'?c.join('\n'):c.join(n.type==='paragraph'||n.type==='heading'||n.type==='listItem'?'':'\n')}
-function noteText(raw){if(!raw)return'';try{const p=JSON.parse(raw);if(p&&p.type==='doc')return docText(p).trim()}catch(e){}return String(raw)}
-async function importLegacy(tk){
-  let rows;try{rows=await sbf('/rest/v1/books?select=*',{token:tk})}catch(e){return 0}
-  if(!Array.isArray(rows))return 0;let n=0;const have=new Set(S.books.map(b=>b.id));
-  rows.forEach(r=>{if(!r.id||have.has(r.id)||!r.title)return;n++;S.books.push({id:r.id,title:r.title,author:r.author||'',pages:Number(r.pages)||0,status:['done','reading','want'].includes(r.status)?r.status:'done',genre:r.genre||'',rating:Number(r.rating)||0,note:noteText(r.note),start_date:r.start_date||null,finish_date:r.finish_date||null,current_page:Number(r.current_page)||0,created_at:r.created_at||new Date().toISOString(),series:'',vol:0,shelves:[],imported:true})});
-  return n
-}
 const SBU='https://snniejjmbvbenjdygqvf.supabase.co',SBK='sb_publishable_-J4DfgN3h5KwkQPZZaYT4Q_XbbOf4ps',SESKEY='bookshelf.session';
 let SES=null;try{SES=JSON.parse(localStorage.getItem(SESKEY)||'null')}catch(e){}
 const SYNC={state:'idle',at:0,err:''};
@@ -715,7 +707,6 @@ async function syncNow(){
       const rem=rows&&rows[0];
       let remote=null;
       if(rem)remote=normRemote(rem.data);
-      else if(!S.legacyTried){await importLegacy(tk);S.legacyTried=true;stamp();changed=true}
       stamp();
       const m=remote?mergeS(S,remote):{books:S.books,shelves:S.shelves,tomb:S.tomb,rw:S.rw};
       // 안전 장치: 서버에 있던 책/책장이 합친 결과에서 (삭제 기록 없이) 빠지면 올리지 않고 멈춘다
