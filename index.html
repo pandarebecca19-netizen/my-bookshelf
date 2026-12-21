@@ -344,9 +344,12 @@ function autoIn(sh,b){return sh.kind==='genre'?!!norm(b.genre)&&norm(b.genre)===
 function inShelf(sh,b){return autoIn(sh,b)||(b.shelves||[]).includes(sh.id)}
 /* ---------- period & progress ---------- */
 const curYear=()=>new Date().getFullYear();
-function perRange(){return ui.per||{from:curYear()+'-01-01',to:curYear()+'-12-31'}}
+const MERGE_PREV={2027:2026}; /* 2027년에는 2026년 책을 함께 보여줘요 */
+function defFrom(){return (MERGE_PREV[curYear()]||curYear())}
+function defName(){const f=defFrom(),y=curYear();return f===y?y+'년':f+'~'+y+'년'}
+function perRange(){return ui.per||{from:defFrom()+'-01-01',to:curYear()+'-12-31'}}
 const fmtD=k=>k.replace(/-/g,'.');
-function perLabel(){const r=perRange();return ui.per?fmtD(r.from)+' ~ '+fmtD(r.to):curYear()+'년'}
+function perLabel(){const r=perRange();return ui.per?fmtD(r.from)+' ~ '+fmtD(r.to):defName()}
 function inPer(b){const d=dateOf(b);if(!d)return false;const r=perRange();return d>=r.from&&d<=r.to}
 function pctOf(b){const p=Number(b.pages)||0;if(!p)return null;return Math.max(0,Math.min(100,Math.round((Number(b.current_page)||0)/p*100)))}
 function shelfBooks(sh){
@@ -454,7 +457,7 @@ function viewCase(){
   const rowsHtml=rows.map((r,i)=>`<div class="srow"><div class="rw">${r.map(b=>spineHtml(b)).join('')}${r.length&&i===lastFull?'<span class="be"></span>':''}${!bs.length&&i===0?`<div class="emptyc">${emptyMsg}</div>`:''}</div><div class="pl"></div></div>`).join('');
   return `<div class="shhead"><div style="min-width:0"><div class="ey">${KINDS[sh.kind].toUpperCase()}</div><div class="nm serif">${esc(sh.name)}</div><div class="small muted" style="margin-top:3px">꽂힌 책 ${bs.length}권${rd?' · 읽는 중 '+rd+'권':''}</div></div>
   <div class="acts"><button class="btn sm" data-act="shelves">책장 선택</button>${sh.kind!=='all'?'<button class="btn ghost sm" data-act="pick">책 꽂기</button>':''}${sh.kind!=='all'?`<button class="btn ghost sm" data-act="shEdit" data-id="${sh.id}">편집</button>`:''}</div></div>
-  <div class="perbar"><button class="pill ${ui.per?'on':''}" data-act="period">기간 · ${perLabel()} ▾</button>${ui.per?'<button class="link" data-act="perReset">올해로 되돌리기</button>':'<span class="small muted">완독일 기준</span>'}</div>
+  <div class="perbar"><button class="pill ${ui.per?'on':''}" data-act="period">기간 · ${perLabel()} ▾</button>${ui.per?'<button class="link" data-act="perReset">기본 기간으로</button>':'<span class="small muted">완독일 기준</span>'}</div>
   <div class="case t-${tone}"><div class="plate">${esc(sh.name)}</div><div class="cin">${rowsHtml}</div></div>
   ${reading.length?`<h2 style="margin-top:34px">지금 읽는 책</h2><div class="card" style="padding:4px 16px">${reading.map(b=>{const p=pctOf(b);return `<div class="rdg" data-act="edit" data-id="${b.id}"><div class="row sp"><div style="min-width:0"><div style="font-size:14px;font-weight:500;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">${esc(b.title)}</div><div class="small muted">${esc(b.author||'')}${p!==null?' · '+(Number(b.current_page)||0)+' / '+b.pages+'쪽':''}</div></div><div class="serif" style="font-size:20px;flex:none;margin-left:12px">${p!==null?p+'%':'-'}</div></div>${p!==null?`<div class="pbar" style="background:var(--rose50);height:7px"><i style="width:${p}%;background:var(--peach);opacity:1"></i></div>`:'<div class="small muted" style="margin-top:4px">쪽수와 현재 쪽을 적으면 %가 보여요</div>'}</div>`}).join('')}</div>`:''}
   <div class="small muted" style="margin-top:28px;text-align:center;line-height:1.8">${hint}<br>책등을 누르면 수정 · 읽는 중인 책은 빨간 끈과 진행률 표시</div>`;
@@ -498,7 +501,7 @@ function viewStats(){
   const big=per.filter(b=>b.pages>0).sort((a,b)=>b.pages-a.pages)[0];
   const reading=S.books.filter(b=>b.status==='reading'),want=S.books.filter(b=>b.status==='want').length;
   const year=curYear(),goal=S.rw.goalYear===year?(S.rw.goalBooks||0):0,dnY=S.books.filter(b=>b.status==='done'&&dateOf(b).slice(0,4)===String(year)).length;
-  const out=`<div class="perbar" style="margin-top:20px"><button class="pill ${ui.per?'on':''}" data-act="period">기간 · ${perLabel()} ▾</button>${ui.per?'<button class="link" data-act="perReset">올해로 되돌리기</button>':'<span class="small muted">기본은 올해예요</span>'}</div>
+  const out=`<div class="perbar" style="margin-top:20px"><button class="pill ${ui.per?'on':''}" data-act="period">기간 · ${perLabel()} ▾</button>${ui.per?'<button class="link" data-act="perReset">기본 기간으로</button>':'<span class="small muted">기본: '+defName()+'</span>'}</div>
   <h2 style="margin-top:18px">이 기간의 독서</h2>
   <div class="two"><div class="card stat"><b>${n}</b><span class="small muted">읽은 책 (권)</span></div><div class="card stat"><b>${fmt(pages)}</b><span class="small muted">읽은 쪽수</span></div></div>
   <div class="two" style="margin-top:10px"><div class="card stat"><b>${monthsAvg}</b><span class="small muted">한 달 평균 (권)</span></div><div class="card stat"><b>${avg}${avg!=='-'?'<span style="font-size:14px"> ★</span>':''}</b><span class="small muted">평균 별점</span></div></div>
@@ -551,10 +554,10 @@ function modalHtml(){
   if(m.type==='period'){
     const r=perRange();
     return `<div class="over" data-act="closeBg"><div class="modal"><div class="serif" style="font-size:18px">기간 설정</div>
-    <div class="small muted" style="margin-top:6px;line-height:1.6">기간을 정하면 그 기간에 읽은 책이 책장과 통계에 모두 나옵니다. 정하지 않으면 올해 읽은 책만 보여요. 읽는 중인 책은 항상 보입니다.</div>
+    <div class="small muted" style="margin-top:6px;line-height:1.6">기간을 정하면 그 기간에 읽은 책이 책장과 통계에 모두 나옵니다. 정하지 않으면 ${defName()}에 읽은 책이 보여요. 읽는 중인 책은 항상 보입니다.</div>
     <div class="two"><div><label>시작일</label><input type="date" id="per_from" value="${r.from}"></div><div><label>끝날</label><input type="date" id="per_to" value="${r.to}"></div></div>
     <div class="kb" style="margin-top:14px">${[['last','작년'],['3m','최근 3개월'],['1y','최근 1년'],['all','전체']].map(([k,l])=>`<button type="button" data-act="perPreset" data-id="${k}">${l}</button>`).join('')}</div>
-    <div class="row mfoot" style="gap:8px"><button class="btn ghost" data-act="perReset">올해로 되돌리기</button><span style="flex:1"></span><button class="btn" data-act="perApply">적용</button></div></div></div>`;
+    <div class="row mfoot" style="gap:8px"><button class="btn ghost" data-act="perReset">기본 기간으로</button><span style="flex:1"></span><button class="btn" data-act="perApply">적용</button></div></div></div>`;
   }
   if(m.type==='shelves'){
     const all=[ALL,...S.shelves];
