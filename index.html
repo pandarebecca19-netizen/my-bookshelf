@@ -255,6 +255,15 @@ label{font-size:11.5px;letter-spacing:.02em;color:var(--muted)}
 .dxr{display:grid;grid-template-columns:30px 1fr auto 58px;gap:10px;padding:9px 2px;border-bottom:1px solid var(--line2);font-size:13px;color:var(--muted);align-items:baseline}
 .dxr.u{color:var(--ink)}
 .dxr .n1{font-size:11px;color:var(--muted)}.dxr .n3,.dxr .n4{font-size:12px;color:var(--muted);text-align:right}
+/* sheet table */
+.lgs{display:flex;flex-wrap:wrap;gap:6px 16px;margin-top:16px;font-size:12px;color:var(--muted)}.lgd i{display:inline-block;width:10px;height:10px;margin-right:6px;vertical-align:-1px}
+.sheetw{overflow-x:auto;border:1px solid var(--line);margin-top:12px;background:var(--paper)}
+.sht{border-collapse:collapse;width:100%;min-width:600px;font-size:13px}
+.sht th{background:#FFD966;color:#1F1B18;font-weight:600;padding:8px 10px;text-align:center;border:1px solid #E7C34F;white-space:nowrap}
+.sht td{padding:7px 10px;border:1px solid var(--line2);vertical-align:middle;text-align:center;white-space:nowrap}
+.sht td.t{text-align:left;white-space:normal;min-width:150px;font-weight:500}
+.sht td.n{width:46px;color:#3B352F}
+.sht tbody tr{cursor:pointer}.sht tbody tr:hover td{filter:brightness(.97)}
 /* desktop */
 .statgrid{display:block}
 @media(min-width:900px){
@@ -463,6 +472,23 @@ function viewCase(){
   <div class="small muted" style="margin-top:28px;text-align:center;line-height:1.8">${hint}<br>책등을 누르면 수정 · 읽는 중인 책은 빨간 끈과 진행률 표시</div>`;
 }
 
+const GCOL={'사회/역사':['#EA9999','#F4CCCC'],'현대문학':['#FFE599','#FFF2CC'],'고전문학':['#F9CB9C','#FCE5CD'],'에세이':['#9FC5E8','#CFE2F3'],'인문학':['#D5A6BD','#EAD1DC'],'과학':['#B6D7A8','#D9EAD3']};
+const GEXTRA=[['#B4A7D6','#D9D2E9'],['#A2C4C9','#D0E0E3'],['#C9B28E','#E6DCC8'],['#E6B8AF','#F3DCD7'],['#93C47D','#D9EAD3'],['#8E7CC3','#D9D2E9'],['#76A5AF','#D0E0E3'],['#CCCCCC','#EFEFEF']];
+function gcol(g){g=(g||'').trim();if(!g)return['#D9D3C6','#ECE8DE'];if(GCOL[g])return GCOL[g];let h=0;for(const c of g)h=(h*31+c.charCodeAt(0))>>>0;return GEXTRA[h%GEXTRA.length]}
+const starT=r=>{r=Number(r)||0;const f=Math.floor(r);return '★'.repeat(f)+(r-f>=.5?'½':'')};
+const fmtDot=d=>d?String(d).replace(/-/g,'.'):'';
+try{ui.lv=localStorage.getItem('bookshelf-lv')||'sheet'}catch(e){ui.lv='sheet'}
+function viewSheet(list,all){
+  const order=all.slice().sort((a,b)=>(a.title||'').localeCompare(b.title||'','ko'));
+  const no=new Map();order.forEach((b,i)=>no.set(b.id,i+1));
+  const rows=list.slice().sort((a,b)=>no.get(a.id)-no.get(b.id));
+  const gs={};all.filter(b=>b.status==='done'&&b.genre).forEach(b=>{gs[b.genre]=(gs[b.genre]||0)+1});
+  const legend=Object.keys(gs).sort((a,b)=>gs[b]-gs[a]).map(g=>'<span class="lgd"><i style="background:'+gcol(g)[0]+'"></i>'+esc(g)+' '+gs[g]+'</span>').join('');
+  const body=rows.map(b=>{
+    const dn=b.status==='done',c=gcol(b.genre),bg=dn?c[1]:'',bgA=dn?c[0]:'';
+    return '<tr data-act="edit" data-id="'+b.id+'"><td class="n" style="background:'+bgA+'">'+no.get(b.id)+'</td><td class="t" style="background:'+bg+'">'+esc(b.title)+'</td><td style="background:'+bg+'">'+esc(b.author||'')+'</td><td style="background:'+bg+'">'+esc(dn?(b.genre||''):'')+'</td><td style="background:'+bg+'">'+(dn?fmtDot(b.finish_date):(b.status==='reading'?'읽는 중':''))+'</td><td style="background:'+bg+'">'+(dn&&b.rating?b.rating:'')+'</td></tr>'}).join('');
+  return (legend?'<div class="lgs">'+legend+'</div>':'')+'<div class="sheetw"><table class="sht"><thead><tr><th>No.</th><th>책 제목</th><th>저자</th><th>장르</th><th>날짜</th><th>평점(5)</th></tr></thead><tbody>'+(body||'<tr><td colspan="6" class="empty muted" style="text-align:center;padding:30px">해당하는 책이 없어요.</td></tr>')+'</tbody></table></div>';
+}
 function viewList(){
   const q=ui.q.trim().toLowerCase().replace(/\s+/g,'');
   const norm=s=>(s||'').toLowerCase().replace(/\s+/g,'');
@@ -470,10 +496,12 @@ function viewList(){
   list.sort((a,b)=>(dateOf(b)||'').localeCompare(dateOf(a)||''));
   const cnt=s=>S.books.filter(b=>b.status===s).length;
   return `<input type="text" class="search" id="q" placeholder="제목이나 저자로 검색" value="${esc(ui.q)}">
-  <div class="seg">${[['all','전체 '+S.books.length],['done','읽은 책 '+cnt('done')],['reading','읽는 중 '+cnt('reading')],['want','읽고 싶은 책 '+cnt('want')]].map(([k,l])=>`<button class="${ui.filter===k?'on':''}" data-act="filter" data-id="${k}">${l}</button>`).join('')}</div>
-  <div class="card" style="margin-top:14px;padding:6px 16px">${list.length?list.map(b=>{
+  <div class="row sp" style="margin-top:14px;gap:10px;flex-wrap:wrap"><div class="seg" style="margin-top:0">${[['all','전체 '+S.books.length],['done','읽은 책 '+cnt('done')],['reading','읽는 중 '+cnt('reading')],['want','읽고 싶은 책 '+cnt('want')]].map(([k,l])=>`<button class="${ui.filter===k?'on':''}" data-act="filter" data-id="${k}">${l}</button>`).join('')}</div>
+  <div class="seg" style="margin-top:0"><button class="${ui.lv==='sheet'?'on':''}" data-act="lv" data-id="sheet">표</button><button class="${ui.lv==='card'?'on':''}" data-act="lv" data-id="card">카드</button><button data-act="sheetImp">시트에서 가져오기</button></div></div>
+  ${ui.lv==='sheet'?'<div style="margin-top:14px">'+viewSheet(list,S.books)+'</div>':''}
+  <div class="card" style="margin-top:14px;padding:6px 16px;${ui.lv==='sheet'?'display:none':''}">${ui.lv==='sheet'?'':list.length?list.map(b=>{
     const pct=b.status==='reading'&&b.pages?Math.min(100,Math.round((Number(b.current_page)||0)/b.pages*100)):null;
-    return `<div class="book" data-act="edit" data-id="${b.id}">${b.cover?`<img class="th" src="${b.cover}" alt="">`:`<span class="sw" style="background:${b.spColor||colorOf(b)}"></span>`}<div style="flex:1;min-width:0"><div style="font-size:14.5px;font-weight:500;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">${esc(b.title)}</div><div class="small muted">${esc(b.author||'저자 미입력')}${b.pages?' · '+b.pages+'쪽':''}</div>${pct!==null?`<div class="pbar" style="background:var(--rose50)"><i style="width:${pct}%;background:var(--peach);opacity:1"></i></div>`:''}</div><div style="text-align:right;flex:none"><div class="stars">${'★'.repeat(b.rating||0)}${'<span style="opacity:.25">'+'★'.repeat(5-(b.rating||0))+'</span>'}</div><div class="small muted">${b.status==='done'?(b.finish_date||''):STATUS[b.status]}</div></div></div>`}).join(''):'<div class="empty muted">해당하는 책이 없어요.</div>'}</div>`;
+    return `<div class="book" data-act="edit" data-id="${b.id}">${b.cover?`<img class="th" src="${b.cover}" alt="">`:`<span class="sw" style="background:${b.spColor||colorOf(b)}"></span>`}<div style="flex:1;min-width:0"><div style="font-size:14.5px;font-weight:500;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">${esc(b.title)}</div><div class="small muted">${esc(b.author||'저자 미입력')}${b.pages?' · '+b.pages+'쪽':''}</div>${pct!==null?`<div class="pbar" style="background:var(--rose50)"><i style="width:${pct}%;background:var(--peach);opacity:1"></i></div>`:''}</div><div style="text-align:right;flex:none"><div class="stars">${starT(b.rating)}${'<span style="opacity:.25">'+'★'.repeat(5-Math.ceil(b.rating||0))+'</span>'}</div><div class="small muted">${b.status==='done'?(b.finish_date||''):STATUS[b.status]}</div></div></div>`}).join(''):'<div class="empty muted">해당하는 책이 없어요.</div>'}</div>`;
 }
 
 function viewStats(){
@@ -495,7 +523,7 @@ function viewStats(){
   const cnt=(arr,f)=>{const o={};arr.forEach(b=>{const k=f(b);if(k)o[k]=(o[k]||0)+1});return Object.entries(o).sort((a,b)=>b[1]-a[1])};
   const genres=cnt(per,b=>(b.genre||'').trim()||'미분류').slice(0,8),authors=cnt(per,b=>(b.author||'').trim()).slice(0,5);
   const hb=(list,total)=>list.length?list.map(([k,v])=>`<div class="hb"><span class="nm">${esc(k)}</span><span class="tr"><i style="width:${Math.round(v/list[0][1]*100)}%"></i></span><span class="v">${v}권${total?' · '+Math.round(v/total*100)+'%':''}</span></div>`).join(''):'<div class="empty muted">아직 없어요.</div>';
-  const rate=[5,4,3,2,1].map(s=>['★'.repeat(s),per.filter(b=>b.rating===s).length]);
+  const rate=[5,4,3,2,1].map(s=>['★'.repeat(s),per.filter(b=>Math.round(b.rating)===s).length]);
   const days=per.filter(b=>b.start_date&&b.finish_date).map(b=>Math.round((k2d(b.finish_date)-k2d(b.start_date))/864e5)+1).filter(x=>x>0&&x<1000);
   const avgDays=days.length?Math.round(days.reduce((a,b)=>a+b,0)/days.length):null;
   const big=per.filter(b=>b.pages>0).sort((a,b)=>b.pages-a.pages)[0];
@@ -551,6 +579,11 @@ function render(){
 function modalHtml(){
   const m=ui.modal;if(!m)return'';
   if(m.type==='goal')return `<div class="over" data-act="closeBg"><div class="modal pop"><div style="font-size:15px;font-weight:500">올해 몇 권 읽고 싶나요?</div><input type="number" id="goalIn" min="1" value="${S.rw.goalBooks||''}" style="margin-top:14px;text-align:center"><div class="row" style="gap:8px;justify-content:center;margin-top:16px"><button class="btn ghost" data-act="close">취소</button><button class="btn" data-act="goalSave">저장</button></div></div></div>`;
+  if(m.type==='imp')return `<div class="over" data-act="closeBg"><div class="modal"><div class="serif" style="font-size:18px">시트에서 가져오기</div>
+    <div class="small muted" style="margin-top:6px;line-height:1.7">구글 시트에서 칸을 드래그해 복사한 뒤 아래에 붙여넣으세요. 열 순서는 No., 책 제목, 저자, 장르, 날짜, 평점이에요. 날짜가 있으면 읽은 책으로, 없으면 읽고 싶은 책으로 들어가요. 이미 있는 책은 빈 칸만 채우고 지우거나 덮어쓰지 않아요.</div>
+    <textarea id="imp_txt" rows="9" style="width:100%;margin-top:12px;font-size:12.5px" placeholder="여기에 붙여넣기"></textarea>
+    ${m.msg?'<div class="msg" style="margin-top:10px;color:'+(m.ok?'#3F7A4A':'')+'">'+esc(m.msg)+'</div>':''}
+    <div class="row mfoot" style="gap:8px"><button class="btn ghost" data-act="close" style="flex:1">닫기</button><button class="btn" data-act="impGo" style="flex:1">가져오기</button></div></div></div>`;
   if(m.type==='period'){
     const r=perRange();
     return `<div class="over" data-act="closeBg"><div class="modal"><div class="serif" style="font-size:18px">기간 설정</div>
@@ -592,7 +625,7 @@ function modalHtml(){
   <datalist id="dl_genre">${genres.map(g=>`<option value="${esc(g)}">`).join('')}</datalist><datalist id="dl_series">${sers.map(g=>`<option value="${esc(g)}">`).join('')}</datalist>
   <div class="two"><div><label>시리즈 (선택)</label><input type="text" id="f_series" list="dl_series" value="${esc(b.series)}"></div><div><label>권 번호</label><input type="number" id="f_vol" min="0" value="${b.vol||''}"></div></div>
   ${cs.length?`<label>꽂을 책장 (여러 곳에 꽂을 수 있어요)</label><div class="kb">${cs.map(s=>{const au=autoIn(s,b);return `<label style="display:inline-flex;gap:6px;align-items:center;margin:0;padding:7px 12px;border:1px solid var(--rose100);border-radius:99px;font-size:12.5px;color:var(--ink);background:${au?'var(--rose50)':'#fff'}"><input type="checkbox" class="${au?'':'f_sh'}" value="${s.id}" ${au||(b.shelves||[]).includes(s.id)?'checked':''} ${au?'disabled':''}>${esc(s.name)}${au?' (자동)':''}</label>`}).join('')}</div>`:''}
-  <label>별점</label><select id="f_rating">${[0,1,2,3,4,5].map(n=>`<option value="${n}" ${(b.rating||0)===n?'selected':''}>${n?'★'.repeat(n):'없음'}</option>`).join('')}</select>
+  <label>별점</label><select id="f_rating">${[0,.5,1,1.5,2,2.5,3,3.5,4,4.5,5].map(n=>`<option value="${n}" ${(b.rating||0)===n?'selected':''}>${n?starT(n)+' '+n:'없음'}</option>`).join('')}</select>
   <label>책등 꾸미기</label>
   <div class="row" style="gap:14px;align-items:flex-start"><div class="prevc">${spineHtml({...b,title:b.title||'책 제목'},{noact:1})}</div><div style="flex:1;min-width:0">
   <div class="small muted" style="margin-bottom:7px">책등 색 <button type="button" class="link" data-act="clrColor" style="margin-left:6px;${b.spColor||Number.isInteger(b.color)?'':'display:none'}">자동으로</button></div>
@@ -631,6 +664,9 @@ function flash(k,t){ui[k]=t;}
 const A={
   tab(id){ui.tab=id;ui.shopMsg='';ui.checkMsg=''},
   filter(id){ui.filter=id},
+  lv(id){ui.lv=id;try{localStorage.setItem('bookshelf-lv',id)}catch(e){}},
+  sheetImp(){ui.modal={type:'imp'}},
+  impGo(){const m=ui.modal;const tx=($('#imp_txt')||{}).value||'';const r=importSheet(tx);ui.modal={type:'imp',msg:r.msg,ok:r.ok}},
   add(){const sh=curShelf(),b={status:'reading',rating:0};if(sh.kind==='manual')b.shelves=[sh.id];if(sh.kind==='genre')b.genre=sh.key;if(sh.kind==='series')b.series=sh.key;ui.modal={type:'book',book:b}},
   edit(id){const b=S.books.find(x=>x.id===id);if(b)ui.modal={type:'book',book:{...b}}},
   close(){ui.modal=null},
@@ -708,6 +744,34 @@ const A={
   import(){const i=document.createElement('input');i.type='file';i.accept='.json,application/json';i.onchange=()=>{const f=i.files[0];if(!f)return;const r=new FileReader();r.onload=()=>{try{const j=JSON.parse(r.result);if(!Array.isArray(j.books))throw 0;if(!confirm('이 백업의 책 기록을 지금 기록에 합칠까요? (지금 기록은 지워지지 않아요)'))return;{const cur=S;const inc=normRemote(j);const m=mergeS(cur,{...inc,tomb:{}});S={...cur,books:m.books,shelves:m.shelves,tomb:m.tomb,rw:m.rw};if(!(j.rw&&j.rw.upd))S.rw=cur.rw}save();checkLevelUp();render()}catch(e){alert('올바른 백업 파일이 아니에요.')}};r.readAsText(f)};i.click()},
   reset(){alert('기록을 한꺼번에 지우는 기능은 없앴어요. 책은 책 정보에서 하나씩 삭제할 수 있어요.')}
 };
+function importSheet(tx){
+  const lines=tx.replace(/\r/g,'').split('\n').filter(l=>l.trim());
+  if(!lines.length)return{ok:false,msg:'붙여넣은 내용이 없어요.'};
+  const nrm=s=>(s||'').toLowerCase().replace(/\s+/g,'');
+  const numLike=s=>/^\d+(\.0+)?$/.test((s||'').trim());
+  let add=0,upd=0,skip=0;
+  const pd=s=>{s=(s||'').trim();const m=s.match(/^(\d{4})[.\-\/ ]+(\d{1,2})[.\-\/ ]+(\d{1,2})/);return m?m[1]+'-'+m[2].padStart(2,'0')+'-'+m[3].padStart(2,'0'):''};
+  const pr=s=>{const n=parseFloat(String(s||'').replace('/5',''));return isNaN(n)?0:Math.max(0,Math.min(5,Math.round(n*2)/2))};
+  for(const ln of lines){
+    let c=ln.split('\t').map(x=>x.trim());
+    if(/^(no\.?|#|책 제목|제목)$/i.test(c[0]||''))continue;
+    if(numLike(c[0]))c=c.slice(1);
+    const [title,author,genre,date,rating]=c;
+    if(!title){skip++;continue}
+    const fd=pd(date),rt=pr(rating);
+    const ex=S.books.find(b=>nrm(b.title)===nrm(title)&&(!author||!b.author||nrm(b.author)===nrm(author)));
+    if(ex){let ch=false;
+      if(genre&&!ex.genre){ex.genre=genre;ch=true}
+      if(author&&!ex.author){ex.author=author;ch=true}
+      if(fd&&!ex.finish_date){ex.finish_date=fd;ex.status='done';ch=true}
+      if(rt&&!ex.rating){ex.rating=rt;ch=true}
+      if(ch)upd++;else skip++;continue}
+    const b={id:uid(),title,author:author||'',genre:genre||'',pages:0,status:fd?'done':'want',finish_date:fd||null,start_date:null,current_page:0,rating:rt,series:'',vol:0,shelves:[]};
+    S.books.push(b);add++;
+  }
+  if(add||upd)save();
+  return{ok:true,msg:'새로 '+add+'권 추가, '+upd+'권 보완, '+skip+'권은 이미 있어서 건너뛰었어요.'}
+}
 function readSh(){const m=ui.modal;if(!m||m.type!=='shEdit')return;const n=$('#sh_name'),k=$('#sh_key');if(n)m.sh.name=n.value;if(k)m.sh.key=k.value}
 function readForm0(base){ // 색 선택 시 입력값 유지
   const v=id=>($('#'+id)||{}).value;
